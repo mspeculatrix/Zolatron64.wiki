@@ -1,1 +1,0 @@
-This is where I'll document anything to do with hardware. Bet you didn't see that coming.
