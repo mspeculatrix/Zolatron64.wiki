@@ -1,1 +1,1 @@
-This seems like as good a place as any to document this project. Bear with me while I work out how to use this thing.
+The wiki feature seems a but crude. I think I'll put the documentation in the main part of the repo.
