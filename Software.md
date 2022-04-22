@@ -1,0 +1,1 @@
+This is where I'll document the code, as far as possible. Most of it is fairly heavily documented via comments.
