@@ -1,15 +1,15 @@
-For A, X and Y columns: O = overwritten, P = preserved, – = not affected.
+****For A, X and Y columns: O = overwritten, P = preserved, – = not affected.
 
 NB: These apply only to the top-level functions. Any sub-routines called from within them may affect A, X or Y.
 
 | OS Function | Source file & function | On Entry | On Exit / Notes | A | X | Y |
 | -- | -- | -- | -- | -- | -- | -- |
-| READ |  |  |  |  |  |  |
-| OSRDASC Wrapper to OSRDBYTE. Reads next printable char (including space) from STDIN_BUF | funcs_io.asm  read_ascii | Uses STDIN_IDX to get next char. | FUNC_RESULT contains char code. FUNC_ERR contains error code. STDIN_IDX updated. STDIN_BUF not affected. | O | O | – |
-| OSRDBYTE Reads next byte from STDIN_BUF | funcs_io.asm  read_byte | Uses STDIN_IDX to get next char. | FUNC_RESULT contains char code. FUNC_ERR contains error code. STDIN_IDX updated. STDIN_BUF not affected. | O | O | –
-OSRDHBYTE Reads 2 ASCII chars from STDIN_BUF and converts to 16-bit value. | funcs_io.asm  read_hex_byte | Uses STDIN_IDX to get next char. Expects pair of ASCII chars in STDIN_BUF | FUNC_RESULT contains value. FUNC_ERR contains error code. | P | P | P
+| **READ** |  |  |  |  |  |  |
+| **OSRDASC** Wrapper to OSRDBYTE. Reads next printable char (including space) from STDIN_BUF | funcs_io.asm  read_ascii | Uses STDIN_IDX to get next char. | FUNC_RESULT contains char code. FUNC_ERR contains error code. STDIN_IDX updated. STDIN_BUF not affected. | O | O | – |
+| **OSRDBYTE** Reads next byte from STDIN_BUF | funcs_io.asm  read_byte | Uses STDIN_IDX to get next char. | FUNC_RESULT contains char code. FUNC_ERR contains error code. STDIN_IDX updated. STDIN_BUF not affected. | O | O | – |
+OSRDHBYTE Reads 2 ASCII chars from STDIN_BUF and converts to 16-bit value. | funcs_io.asm  read_hex_byte | Uses STDIN_IDX to get next char. Expects pair of ASCII chars in STDIN_BUF | FUNC_RESULT contains value. FUNC_ERR contains error code. | P | P | P |
 OSRDHADDR | funcs_io.asm  read_hex_addr | Expects nul- or space-terminated string of ASCII hex characters in STDIN_BUF. Uses OSRDHBYTE to get each pair of chars & convert to value. | FUNC_RES_L/H contain 16-bit value. FUNC_ERR contains last error raised by OSRDHBYTE | P | – | P |
-OSRDCH Wrapper to OSRDBYTE. Reads next non-space printable char from STDIN_BUF | funcs_io.asm  read_char | Uses STDIN_IDX to get next char. | FUNC_RESULT contains char code. FUNC_ERR contains error code. STDIN_IDX updated. STDIN_BUF not affected. | O | O | –
+| **OSRDCH** Wrapper to OSRDBYTE. Reads next non-space printable char from STDIN_BUF | funcs_io.asm  read_char | Uses STDIN_IDX to get next char. | FUNC_RESULT contains char code. FUNC_ERR contains error code. STDIN_IDX updated. STDIN_BUF not affected. | O | O | – |
 OSRDINT16 Read a 16-bit decimal integer from STDIN_BUF | funcs_io.asm  read_int16 | Uses STDIN_IDX to get next char. | FUNC_RES_L/H contain 16-bit number. FUNC_ERR contains error code. STDIN_IDX updated. STDIN_BUF not affected. | P | P | P
 OSRDFNAME Reads string from STDIN_BUF. Checks conforms to filename specs. | funcs_io.asm  read_filename | Assumes next data in STDIN_BUF pointed to by STDIN_IDX is a filename. | STR_BUF contains nul-terminated filename. FUNC_ERR contains error code. STDIN_IDX updated. | P | P | P
 OSRDSTR Reads string from STDIN_BUF | funcs_io.asm  read_string | Assumes next data in STDIN_BUF pointed to by STDIN_IDX is a filename. | STR_BUF contains nul-terminated string. FUNC_ERR contains error code. STDIN_IDX updated. | P | P | P
