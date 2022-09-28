@@ -1,4 +1,4 @@
-****For A, X and Y columns: O = overwritten, P = preserved, – = not affected.
+For A, X and Y columns: O = overwritten, P = preserved, – = not affected.
 
 NB: These apply only to the top-level functions. Any sub-routines called from within them may affect A, X or Y.
 
